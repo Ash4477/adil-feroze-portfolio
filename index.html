@@ -122,7 +122,7 @@ button{font:inherit;color:inherit}
 @media (max-width:1099px){.tag{display:none}}
 
 /* ---------- main column ---------- */
-main{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,var(--gl));padding-right:max(48px,var(--gr));padding-block:0 40px}
+main{overflow-x:clip;position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,var(--gl));padding-right:max(48px,var(--gr));padding-block:0 40px}
 @media (max-width:1099px){main{margin-left:0;padding-left:var(--gl);padding-right:var(--gr)}}
 .wrap{max-width:1080px}
 section{padding-block:clamp(48px,8vh,90px)}
@@ -209,6 +209,43 @@ p+p{margin-top:14px}
 .edu .gpa{font:400 clamp(64px,8vw,110px)/.85 var(--display);color:var(--red)}
 .edu .gpa small{display:block;font:800 italic 18px/1 var(--label);color:var(--black);text-transform:uppercase;margin-top:6px}
 
+/* journey timeline */
+.journey{list-style:none;padding:0;position:relative;display:grid;gap:30px;--line:var(--red)}
+.journey::before{content:"";position:absolute;top:6px;bottom:6px;left:15px;width:5px;background:var(--line)}
+.journey>li{position:relative;padding-left:56px}
+.journey>li::before{content:"";position:absolute;left:6px;top:10px;width:23px;height:23px;background:var(--black);border:4px solid var(--white);rotate:45deg}
+.journey>li.now::before{background:var(--red)}
+.journey .when{display:inline-block;font:800 italic 17px/1 var(--label);text-transform:uppercase;background:var(--white);color:var(--black);padding:6px 12px 5px;transform:skewX(-10deg);margin-bottom:10px}
+.journey .when span{display:inline-block;transform:skewX(10deg)}
+.journey h3{font:400 clamp(26px,2.8vw,36px)/1 var(--display);font-style:normal;text-transform:uppercase}
+.journey .org{color:var(--red);font:800 italic 19px/1.2 var(--label);text-transform:uppercase;margin:6px 0 10px}
+.journey ul{padding-left:1.1em;display:grid;gap:6px;color:var(--grey-on-black);max-width:64ch}
+.journey li li::marker{color:var(--red)}
+.journey .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.journey .badges b{font:800 italic 15px/1 var(--label);text-transform:uppercase;background:var(--red);color:var(--white);padding:6px 10px;rotate:-1.5deg}
+.journey .ends{font:400 22px/1 var(--display);text-transform:uppercase;color:var(--white);padding-left:56px}
+.journey .ends::before{display:none}
+.journey li.now{background:var(--white);color:var(--black);padding:22px 22px 22px 56px;box-shadow:8px 8px 0 var(--red)}
+.journey li.now::before{left:14px;top:30px;border-color:var(--black)}
+.journey li.now .when{background:var(--black);color:var(--white)}
+.journey li.now ul{color:var(--grey)}
+@media (min-width:980px){
+  .journey::before{left:50%;margin-left:-2px}
+  .journey>li{width:50%;padding-left:46px}
+  .journey>li:nth-child(odd){margin-left:50%}
+  .journey>li:nth-child(even){padding-left:0;padding-right:46px;text-align:right}
+  .journey>li:nth-child(even) ul{list-style:none;padding:0;margin-left:auto}
+  .journey>li:nth-child(even) ul li{position:relative;padding-right:20px}
+  .journey>li:nth-child(even) ul li::after{content:"";position:absolute;right:0;top:.72em;width:9px;height:3px;background:var(--red)}
+  .journey>li:nth-child(even) .badges{justify-content:flex-end}
+  .journey>li:nth-child(odd)::before{left:-12px}
+  .journey>li:nth-child(even)::before{left:auto;right:-12px}
+  .journey li.now,.journey li.now:nth-child(even),.journey li.now:nth-child(odd){width:auto;margin-left:0;padding:26px 30px 26px 30px;text-align:left}
+  .journey li.now::before{left:50%!important;right:auto!important;top:-14px;margin-left:-12px}
+  .journey li.now ul li{text-align:left}
+  .journey li.now .badges{justify-content:flex-start}
+  .journey .ends,.journey .ends:nth-child(odd),.journey .ends:nth-child(even){width:auto;margin-left:0;padding:0;text-align:center}
+}
 /* ---------- Odin gallery ---------- */
 .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 30px;margin-bottom:34px}
 .gal-head h2{color:var(--black);margin-bottom:0}
@@ -323,7 +360,7 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
 
 <aside class="side" aria-label="Site">
   <a href="#top" style="text-decoration:none" aria-label="Adil Feroze, back to top"><span class="ransom"><span class="w"><b class="wh" style="--r:3.4deg;--s:1.07em" aria-hidden="true">A</b><b class="wh" style="--r:4.8deg;--s:1.06em" aria-hidden="true">d</b><b class="rd" style="--r:2.1deg;--s:1.09em" aria-hidden="true">i</b><b class="wh" style="--r:-1.8deg;--s:1.09em" aria-hidden="true">l</b></span><span class="w"><b class="ol" style="--r:0.6deg;--s:1.01em" aria-hidden="true">F</b><b class="wh" style="--r:3.2deg;--s:0.97em" aria-hidden="true">e</b><b class="rd" style="--r:5.8deg;--s:1.06em" aria-hidden="true">r</b><b class="rd" style="--r:3.7deg;--s:0.88em" aria-hidden="true">o</b><b class="ol" style="--r:-5.2deg;--s:0.86em" aria-hidden="true">z</b><b class="wh" style="--r:-4.1deg;--s:0.92em" aria-hidden="true">e</b></span></span></a>
-  <ul class="nav" data-nav><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#work">Builds</a></li><li><a href="#gallery">More projects</a></li><li><a href="#archive">Archive</a></li><li><a href="#connect">Contact</a></li></ul>
+  <ul class="nav" data-nav><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#experience">Journey</a></li><li><a href="#education">Education</a></li><li><a href="#work">Builds</a></li><li><a href="#gallery">More projects</a></li><li><a href="#archive">Archive</a></li><li><a href="#connect">Contact</a></li></ul>
   <div class="side-foot">
     <span class="avail">Open to full-stack roles</span>
     <div class="links"><a href="https://github.com/Ash4477" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/adil-feroze-242a99253/" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/adilferoze321/" target="_blank" rel="noopener">LeetCode</a></div>
@@ -334,7 +371,7 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
   <a href="#top" style="text-decoration:none" aria-label="Adil Feroze, back to top"><span class="ransom"><span class="w"><b class="wh" style="--r:3.4deg;--s:1.07em" aria-hidden="true">A</b><b class="wh" style="--r:4.8deg;--s:1.06em" aria-hidden="true">d</b><b class="rd" style="--r:2.1deg;--s:1.09em" aria-hidden="true">i</b><b class="wh" style="--r:-1.8deg;--s:1.09em" aria-hidden="true">l</b></span><span class="w"><b class="ol" style="--r:0.6deg;--s:1.01em" aria-hidden="true">F</b><b class="wh" style="--r:3.2deg;--s:0.97em" aria-hidden="true">e</b><b class="rd" style="--r:5.8deg;--s:1.06em" aria-hidden="true">r</b><b class="rd" style="--r:3.7deg;--s:0.88em" aria-hidden="true">o</b><b class="ol" style="--r:-5.2deg;--s:0.86em" aria-hidden="true">z</b><b class="wh" style="--r:-4.1deg;--s:0.92em" aria-hidden="true">e</b></span></span></a>
   <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
 </header>
-<nav id="menu" popover aria-label="Sections"><ul class="nav" data-nav><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#work">Builds</a></li><li><a href="#gallery">More projects</a></li><li><a href="#archive">Archive</a></li><li><a href="#connect">Contact</a></li></ul></nav>
+<nav id="menu" popover aria-label="Sections"><ul class="nav" data-nav><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#process">Process</a></li><li><a href="#experience">Journey</a></li><li><a href="#education">Education</a></li><li><a href="#work">Builds</a></li><li><a href="#gallery">More projects</a></li><li><a href="#archive">Archive</a></li><li><a href="#connect">Contact</a></li></ul></nav>
 
 <div class="tag" aria-hidden="true"><span id="tagName">Hello</span><i id="tagBar"></i></div>
 
@@ -342,8 +379,8 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
   <section class="hero wrap" id="intro" data-label="Hello">
     <div>
       <h1 class="ransom" aria-label="Adil Feroze"><span class="w"><b class="ol" style="--r:5.1deg;--s:1.08em" aria-hidden="true">A</b><b class="ol" style="--r:-0.7deg;--s:1.08em" aria-hidden="true">d</b><b class="wh" style="--r:-4.4deg;--s:0.99em" aria-hidden="true">i</b><b class="k" style="--r:1.6deg;--s:0.91em" aria-hidden="true">l</b></span><span class="w"><b class="ol" style="--r:-2.8deg;--s:0.88em" aria-hidden="true">F</b><b class="k" style="--r:1.9deg;--s:1.01em" aria-hidden="true">e</b><b class="ol" style="--r:6.5deg;--s:1.03em" aria-hidden="true">r</b><b class="wh" style="--r:2.1deg;--s:1.02em" aria-hidden="true">o</b><b class="wh" style="--r:-6.1deg;--s:0.87em" aria-hidden="true">z</b><b class="wh" style="--r:1.4deg;--s:1.06em" aria-hidden="true">e</b></span></h1>
-      <p class="banner"><span>Full-stack product engineer, Islamabad</span></p>
-      <p class="lede">I build React, Next.js and TypeScript products from the screen down to the PostgreSQL behind it, for a marketplace with 2,000+ active users.</p>
+      <p class="banner"><span>Full-stack and mobile engineer, Islamabad</span></p>
+      <p class="lede">Software Engineer at Devsinc. I build web and mobile products from the screen down to the database, and lead a team of four doing it.</p>
       <div class="cta"><a class="btn dark" href="#work"><span>See my work</span></a><a class="btn" href="#connect"><span>Get in touch</span></a></div>
     </div>
     <div class="collage" id="collage">
@@ -364,15 +401,15 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
           <p class="big">I like the parts of a product that have to be right: the money, the permissions, and the message that arrives on time.</p>
           <dl class="facts">
             <div><dt>Based in</dt><dd>Islamabad, Pakistan</dd></div>
-            <div><dt>Working at</dt><dd>Devsinc, since Nov 2025</dd></div>
-            <div><dt>Learning</dt><dd>System design, GenAI, microservices, beginner Japanese</dd></div>
+            <div><dt>Working at</dt><dd>Devsinc, Software Engineer since Nov 2026</dd></div>
+            <div><dt>Learning</dt><dd>Java Spring Boot, AWS serverless, agentic AI, beginner Japanese</dd></div>
             <div><dt>Off the clock</dt><dd>Story-based games, CS2 and FIFA</dd></div>
           </dl>
         </div>
         <div>
-          <p>I’m an Associate Software Engineer at Devsinc, where I own features end to end on BB Edu, a marketplace that staffs educators. That means React and React Native on the front, TypeScript services and Supabase Edge Functions in the middle, and PostgreSQL underneath, with tests, CI/CD and on-call included.</p>
+          <p>I’m a Software Engineer at Devsinc, where I lead a team of four engineers building a web and mobile platform for a US client, on Supabase, AWS and Deno Edge Functions. Before that I owned features end to end on BB Edu, a marketplace with 2,000+ active users, and was named Employee of the Quarter twice.</p>
           <p>I learned the craft the long way: more than twenty projects on The Odin Project, from a calculator and an Etch-a-Sketch to React apps with routing and a memory game backed by my own API. You can try the previews of them further down.</p>
-          <p>Before Devsinc I built MERN and Next.js apps for clients at Elite Fusion and finished the Bytewise fellowship as a Top Performer.</p>
+          <p>Before Devsinc I built MERN and Next.js apps for clients at Elite Fusion and freelance clients on Fiverr, and finished two fellowships: Bytewise as a Top Performer and Dev Weekends as a Bronze Fellow.</p>
         </div>
       </div>
     </div></div>
@@ -398,36 +435,21 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
     </div></div>
   </section>
 
-  <section id="experience" data-label="Experience">
+  <section id="experience" data-label="Journey">
     <div class="shadowed light wrap"><div class="sheet on-black">
-      <h2>Where I’ve <span class="hl">worked</span></h2>
-      <article class="role">
-        <div class="when">Nov 2025<br>to now</div>
-        <div><h3>Associate Software Engineer</h3><p class="org">Devsinc, Islamabad</p>
-          <ul>
-            <li>Own features end to end on BB Edu, a two-sided B2B educator staffing marketplace with 2,000+ active users, across Next.js and React Native (Expo) apps, TypeScript services and Supabase Edge Functions.</li>
-            <li>Built concurrency-safe wallet and billing services in PostgreSQL, using transaction locks to remove race conditions in simultaneous budget deductions and claim verifications.</li>
-            <li>Cut API and UI latency by 35–50% on feeds with 10,000+ records with redesigned queries, pagination and indexed PL/pgSQL procedures.</li>
-            <li>Built webhook pipelines for Twilio SMS, Resend email and Expo push (claim latency down about 30%), and cron jobs that save 5+ hours of manual work a week.</li>
-            <li>Refactored Row-Level Security across 20+ views and tables, and built payroll and invoicing with seniority tiers, surge multipliers and weekly ledger exports.</li>
-          </ul></div>
-      </article>
-      <article class="role">
-        <div class="when">Aug 2025<br>to Nov 2025</div>
-        <div><h3>Full-Stack Developer</h3><p class="org">Elite Fusion (Pvt) Ltd, Islamabad</p>
-          <ul>
-            <li>Built MERN and Next.js applications for 5+ clients, reducing load times by 25%.</li>
-            <li>Modular architecture, Git workflows and CI/CD cut post-deployment bugs by 20%, with 95% of sprints delivered on time.</li>
-          </ul></div>
-      </article>
-      <article class="role">
-        <div class="when">Mar 2025<br>to Sep 2025</div>
-        <div><h3>Software Engineering Fellow</h3><p class="org">Bytewise Ltd / Dev Weekends, remote</p>
-          <ul>
-            <li>Built a multivendor MERN e-commerce platform with Stripe and PayPal checkout, deployed to AWS through GitHub Actions.</li>
-            <li>Named a Top Performer (Bronze Fellow) among 30+ peers.</li>
-          </ul></div>
-      </article>
+      <h2>The <span class="hl">journey</span></h2>
+      <p class="grey" style="margin-bottom:34px">From a Unity game jam to leading a team at Devsinc, oldest first. Only the parts that mattered most.</p>
+      <ol class="journey">
+        <li class="ends">Start</li>
+        <li><span class="when"><span>Jun to Aug 2023</span></span><h3>Game Programmer</h3><p class="org">Mindstorm Studios, Lahore</p><ul><li>Learned game development from industry mentors across 5+ Unity projects.</li><li>Built a 3D game in 48 hours with a team of 3 at Rookie Game Jam 2023.</li></ul></li>
+        <li><span class="when"><span>Jun to Sep 2024</span></span><h3>MERN Fellow</h3><p class="org">Bytewise Limited</p><ul><li>Three-month MERN fellowship covering React, Redux, RapidAPI and Three.js.</li><li>Built a crypto news app on RapidAPI and a Spotify clone with React and Redux.</li></ul><div class="badges"><b>Top Performer of 30+ fellows</b></div></li>
+        <li><span class="when"><span>Sep 2024 to Feb 2025</span></span><h3>Programming Team Lead</h3><p class="org">Google Developer Student Club, COMSATS</p><ul><li>Taught a programming fundamentals session to 70+ students.</li><li>Ran a 15-day LeetCode competition with 150+ participants.</li></ul></li>
+        <li><span class="when"><span>Jan to Nov 2025</span></span><h3>Freelance Software Engineer</h3><p class="org">Fiverr, remote</p><ul><li>Built a Next.js web app and a Flutter app for a German e-commerce and content client, with Stripe, PayPal and the WordPress API.</li><li>Moved a client project from Firebase to a custom MongoDB backend on AWS EC2.</li></ul></li>
+        <li><span class="when"><span>Jul to Oct 2025</span></span><h3>Software Engineer Fellow</h3><p class="org">Dev Weekends</p><ul><li>Three-month fellowship on DSA and software engineering, with 100+ LeetCode problems solved.</li><li>Shipped Zayro, a multivendor marketplace, as the capstone project.</li></ul><div class="badges"><b>Bronze Fellow</b></div></li>
+        <li><span class="when"><span>Aug to Nov 2025</span></span><h3>Full Stack Engineer</h3><p class="org">Elite Fusion (Pvt) Ltd</p><ul><li>Built MERN and Next.js apps for 5+ clients and cut load times by 25%.</li><li>Modular architecture and CI/CD cut post-deployment bugs by 20%.</li></ul></li>
+        <li><span class="when"><span>Nov 2025 to Nov 2026</span></span><h3>Associate Software Engineer</h3><p class="org">Devsinc, Islamabad</p><ul><li>Shipped Next.js and React Native (Expo) features end to end on BB Edu, a marketplace with 2,000+ active users.</li><li>Cut data retrieval latency by 35–50% on 10,000+ records, and took part in on-call rotations.</li></ul><div class="badges"><b>Employee of the Quarter, Q2 2026</b><b>Employee of the Quarter, Q3 2026</b></div></li>
+        <li class="now"><span class="when"><span>Nov 2026 to now</span></span><h3>Software Engineer</h3><p class="org">Devsinc, Islamabad</p><ul><li>Lead a team of 4 engineers building a web and native mobile platform for a US-based client.</li><li>Designed the backend on Supabase and AWS with Deno Edge Functions, and standardized CI/CD for 99.9% uptime.</li><li>Run technical interviews and training programs for new engineers.</li></ul></li>
+      </ol>
     </div></div>
   </section>
 
@@ -452,27 +474,11 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
       </div>
       <div class="gallery">
         <button class="pv lg" type="button" id="pv-secure-nest" data-open="secure-nest" style="--rot:-0.7deg" aria-haspopup="dialog"><span class="frame"><span class="stamp"><span class="hv">Hover to play</span><span class="tp">Tap to watch</span></span><span class="shot"><img src="previews/secure-nest.webp" alt="" loading="lazy" width="960" height="600"><video muted loop playsinline preload="none" data-src="previews/secure-nest.mp4" aria-hidden="true"></video></span><span class="cap"><b>Secure Nest</b><small>Final year project</small></span></span><span class="blurb">A smart residential community platform: an admin dashboard, a Flutter app and a real-time backend.</span></button>
-        <button class="pv lg" type="button" id="pv-multivendor" data-open="multivendor" style="--rot:1.1deg" aria-haspopup="dialog"><span class="frame"><span class="stamp"><span class="hv">Hover to play</span><span class="tp">Tap to watch</span></span><span class="shot"><img src="previews/multivendor.webp" alt="" loading="lazy" width="960" height="600"><video muted loop playsinline preload="none" data-src="previews/multivendor.mp4" aria-hidden="true"></video></span><span class="cap"><b>Zayro</b><small>Multivendor marketplace</small></span></span><span class="blurb">A marketplace where sellers run their own shops, with real-time orders, chat and two payment gateways.</span></button>
+        <button class="pv lg" type="button" id="pv-multivendor" data-open="multivendor" style="--rot:1.1deg" aria-haspopup="dialog"><span class="frame"><span class="stamp"><span class="hv">Hover to play</span><span class="tp">Tap to watch</span></span><span class="shot"><img src="previews/multivendor.webp" alt="" loading="lazy" width="960" height="600"><video muted loop playsinline preload="none" data-src="previews/multivendor.mp4" aria-hidden="true"></video></span><span class="cap"><b>Zayro</b><small>Dev Weekends capstone</small></span></span><span class="blurb">A marketplace where sellers run their own shops, with real-time orders, chat and two payment gateways.</span></button>
         <button class="pv" type="button" id="pv-log-analyzer" data-open="log-analyzer" style="--rot:-1.2deg" aria-haspopup="dialog"><span class="frame"><span class="stamp"><span class="hv">Hover to play</span><span class="tp">Tap to watch</span></span><span class="shot"><img src="previews/log-analyzer.webp" alt="" loading="lazy" width="960" height="600"><video muted loop playsinline preload="none" data-src="previews/log-analyzer.mp4" aria-hidden="true"></video></span><span class="cap"><b>Log Analyzer</b><small>Tooling project</small></span></span><span class="blurb">A streaming CLI that parses huge log files, and a dashboard for what it finds.</span></button>
         <button class="pv" type="button" id="pv-bb-edu" data-open="bb-edu" style="--rot:-0.7deg" aria-haspopup="dialog"><span class="frame"><span class="shot private"><b><span>Private</span> work</b><small>Employer code, details on request</small></span><span class="cap"><b>BB Edu</b><small>Work at Devsinc</small></span></span><span class="blurb">A two-sided B2B marketplace that staffs educators, used by 2,000+ people.</span></button>
       </div>
     </div>
-    <div class="shadowed wrap" style="margin-top:64px"><div class="sheet">
-      <h2>Also <span class="hl">built</span></h2>
-      <ul class="work" id="work-list">
-        <li><button class="wk" type="button" data-open="w-scholar-app" aria-haspopup="dialog"><h3>Scholar App backend</h3><span class="meta">Collaboration, 2026</span><p>A Flask API that predicts admissions and matches students to scholarships.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-client-builds" aria-haspopup="dialog"><h3>Client builds</h3><span class="meta">Work at Elite Fusion, Aug to Nov 2025</span><p>MERN and Next.js applications for 5+ clients.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-bytewise" aria-haspopup="dialog"><h3>Bytewise Fellowship repo</h3><span class="meta">MERN track, Mar to Sep 2025</span><p>Every task and project from the MERN track.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-taskmanager" aria-haspopup="dialog"><h3>Task Manager</h3><span class="meta">Spring Boot, May 2026</span><p>A small Spring Boot project with a Task entity and controller.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-leetcode" aria-haspopup="dialog"><h3>LeetCode in Java</h3><span class="meta">Interview practice, 2024 to 2026</span><p>Solutions kept one folder per problem.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-devops" aria-haspopup="dialog"><h3>DevOps coursework</h3><span class="meta">Assignments, 2025</span><p>Three university DevOps assignments.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-pokemon" aria-haspopup="dialog"><h3>Pokémon game server</h3><span class="meta">Node.js, 2025</span><p>A small Node.js server for a Pokémon game, with a Dockerfile.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-java-apps" aria-haspopup="dialog"><h3>Java desktop apps</h3><span class="meta">Java, 2023 to 2024</span><p>Games and small management apps with Java GUIs.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-tictactoe" aria-haspopup="dialog"><h3>Unbeatable Tic-Tac-Toe</h3><span class="meta">Python, my first project, 2022</span><p>My very first coding project, with a multiplayer mode and an unbeatable mode.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-rust-flutter" aria-haspopup="dialog"><h3>Rust and Flutter practice</h3><span class="meta">Learning, 2023 to 2025</span><p>A Rust bootcamp, a Rust inventory system and Flutter learning repos.</p></button></li>
-        <li><button class="wk" type="button" data-open="w-early-web" aria-haspopup="dialog"><h3>Early web projects</h3><span class="meta">HTML, CSS and JavaScript, 2024</span><p>Landing pages, a survey form, a tribute page and a palindrome checker.</p></button></li>
-      </ul>
-    </div></div>
   </section>
 
   <section id="gallery" data-label="More projects">
@@ -504,6 +510,25 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
     </div>
   </section>
 
+
+  <section id="also" data-label="Also built">
+    <div class="shadowed wrap"><div class="sheet">
+      <h2>Also <span class="hl">built</span></h2>
+      <ul class="work" id="work-list">
+        <li><button class="wk" type="button" data-open="w-scholar-app" aria-haspopup="dialog"><h3>Scholar App backend</h3><span class="meta">Collaboration, 2026</span><p>A Flask API that predicts admissions and matches students to scholarships.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-client-builds" aria-haspopup="dialog"><h3>Client builds</h3><span class="meta">Work at Elite Fusion, Aug to Nov 2025</span><p>MERN and Next.js applications for 5+ clients.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-bytewise" aria-haspopup="dialog"><h3>Bytewise Fellowship repo</h3><span class="meta">Bytewise fellowship, Jun to Sep 2024</span><p>Every task and project from the MERN track.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-taskmanager" aria-haspopup="dialog"><h3>Task Manager</h3><span class="meta">Spring Boot, May 2026</span><p>A small Spring Boot project with a Task entity and controller.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-leetcode" aria-haspopup="dialog"><h3>LeetCode in Java</h3><span class="meta">Interview practice, 2024 to 2026</span><p>Solutions kept one folder per problem.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-devops" aria-haspopup="dialog"><h3>DevOps coursework</h3><span class="meta">Assignments, 2025</span><p>Three university DevOps assignments.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-pokemon" aria-haspopup="dialog"><h3>Pokémon game server</h3><span class="meta">Node.js, 2025</span><p>A small Node.js server for a Pokémon game, with a Dockerfile.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-java-apps" aria-haspopup="dialog"><h3>Java desktop apps</h3><span class="meta">Java, 2023 to 2024</span><p>Games and small management apps with Java GUIs.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-tictactoe" aria-haspopup="dialog"><h3>Unbeatable Tic-Tac-Toe</h3><span class="meta">Python, my first project, 2022</span><p>My very first coding project, with a multiplayer mode and an unbeatable mode.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-rust-flutter" aria-haspopup="dialog"><h3>Rust and Flutter practice</h3><span class="meta">Learning, 2023 to 2025</span><p>A Rust bootcamp, a Rust inventory system and Flutter learning repos.</p></button></li>
+        <li><button class="wk" type="button" data-open="w-early-web" aria-haspopup="dialog"><h3>Early web projects</h3><span class="meta">HTML, CSS and JavaScript, 2024</span><p>Landing pages, a survey form, a tribute page and a palindrome checker.</p></button></li>
+      </ul>
+    </div></div>
+  </section>
 
   <section id="archive" data-label="Archive">
     <div class="shadowed light wrap"><div class="sheet c on-black">
@@ -556,12 +581,12 @@ footer{position:relative;z-index:10;margin-left:var(--sb);padding-left:max(48px,
 <dialog class="dl" id="d-signup-form" aria-labelledby="t-signup-form" closedby="any"><div class="dl-media"><img src="previews/signup-form.webp" alt="Sign-up form screenshot" loading="lazy"></div><div class="dl-body"><div class="dl-top"><h3 id="t-signup-form">Sign-up form</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">The Odin Project, Form layout</p><p>A two-panel sign-up page with labelled inputs and an illustration.</p><ul class="pts"><li>Form layout and input styling with CSS.</li></ul><ul class="stack"><li>HTML</li><li>CSS</li><li>Forms</li></ul><div class="dl-links"><a class="btn dark" href="https://ash4477.github.io/odin-Signup-Form/" target="_blank" rel="noopener"><span>Live demo</span></a><a class="btn" href="https://github.com/Ash4477/odin-Signup-Form" target="_blank" rel="noopener"><span>Repository</span></a></div></div></dialog>
 <dialog class="dl" id="d-message-board" aria-labelledby="t-message-board" closedby="any"><div class="dl-media"><img src="previews/message-board.webp" alt="Mini message board screenshot" loading="lazy"></div><div class="dl-body"><div class="dl-top"><h3 id="t-message-board">Mini message board</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">The Odin Project, Express and EJS</p><p>A server-rendered board where anyone can post a message.</p><ul class="pts"><li>Express routes render EJS views, and a form posts new messages.</li></ul><ul class="stack"><li>Node.js</li><li>Express</li><li>EJS</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/odin-mini-message-board" target="_blank" rel="noopener"><span>Repository</span></a></div></div></dialog>
 <dialog class="dl" id="d-secure-nest" aria-labelledby="t-secure-nest" closedby="any"><div class="dl-media"><video muted loop playsinline controls preload="none" poster="previews/secure-nest.webp" data-src="previews/secure-nest.mp4" aria-label="Secure Nest in use"></video></div><div class="dl-body"><div class="dl-top"><h3 id="t-secure-nest">Secure Nest</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Final year project</p><p>A smart residential community platform: an admin dashboard, a Flutter app and a real-time backend.</p><ul class="pts"><li>Admin dashboard in Next.js 15 with React 19, TypeScript, Tailwind CSS, shadcn/ui and Radix UI, with Socket.IO for real-time screens.</li><li>12+ modules, including analytics, users, chat, surveillance alerts, visitor passes, a safety map, maintenance as a table and a kanban board, facilities, billing and announcements.</li><li>A Flutter mobile app and an Express and MongoDB backend, each in its own repository.</li><li>Computer vision for threat detection, generative AI for community messages, and a notification microservice on AWS.</li></ul><ul class="stack"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Flutter</li><li>Express.js</li><li>MongoDB</li><li>Socket.IO</li><li>AWS</li></ul><div class="shots"><img src="previews/sn-maintenance.webp" alt="Secure Nest screenshot" loading="lazy" width="960" height="600"><img src="previews/sn-map.webp" alt="Secure Nest screenshot" loading="lazy" width="960" height="600"><img src="previews/sn-analytics.webp" alt="Secure Nest screenshot" loading="lazy" width="960" height="600"><img src="previews/sn-visitors.webp" alt="Secure Nest screenshot" loading="lazy" width="960" height="600"></div><div class="dl-links"><a class="btn dark" href="https://fyp-web-nine-ochre.vercel.app" target="_blank" rel="noopener"><span>Live dashboard</span></a><a class="btn" href="https://github.com/Ash4477/fyp_web" target="_blank" rel="noopener"><span>Dashboard code</span></a><a class="btn" href="https://github.com/Ash4477/fyp_backend" target="_blank" rel="noopener"><span>Backend code</span></a><a class="btn" href="https://github.com/Ash4477/fyp_mobile" target="_blank" rel="noopener"><span>Mobile app code</span></a></div><p class="note">Recorded on my machine with the real backend and sample residents in a local database.</p></div></dialog>
-<dialog class="dl" id="d-multivendor" aria-labelledby="t-multivendor" closedby="any"><div class="dl-media"><video muted loop playsinline controls preload="none" poster="previews/multivendor.webp" data-src="previews/multivendor.mp4" aria-label="Zayro in use"></video></div><div class="dl-body"><div class="dl-top"><h3 id="t-multivendor">Zayro</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Multivendor marketplace</p><p>A marketplace where sellers run their own shops, with real-time orders, chat and two payment gateways.</p><ul class="pts"><li>Admin, vendor and customer roles with JWT authentication.</li><li>Real-time orders, chat and notifications through a separate Socket.IO server.</li><li>Stripe and PayPal checkout.</li><li>React and Vite frontend, Express API and MongoDB, all run together with Docker Compose.</li><li>Deployed to AWS EC2 by a GitHub Actions workflow on every push to main.</li></ul><ul class="stack"><li>React</li><li>Vite</li><li>Redux</li><li>Express.js</li><li>Socket.IO</li><li>MongoDB</li><li>Docker</li><li>Stripe</li><li>PayPal</li><li>AWS EC2</li></ul><div class="shots"><img src="previews/mv-product.webp" alt="Zayro screenshot" loading="lazy" width="960" height="600"><img src="previews/mv-best-selling.webp" alt="Zayro screenshot" loading="lazy" width="960" height="600"></div><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/multivendor-ecomm-proj" target="_blank" rel="noopener"><span>Repository</span></a></div><p class="note">Recorded on my machine with the real backend and two sample shops in a local database.</p></div></dialog>
+<dialog class="dl" id="d-multivendor" aria-labelledby="t-multivendor" closedby="any"><div class="dl-media"><video muted loop playsinline controls preload="none" poster="previews/multivendor.webp" data-src="previews/multivendor.mp4" aria-label="Zayro in use"></video></div><div class="dl-body"><div class="dl-top"><h3 id="t-multivendor">Zayro</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Dev Weekends capstone</p><p>A marketplace where sellers run their own shops, with real-time orders, chat and two payment gateways.</p><ul class="pts"><li>Built as my capstone for the Dev Weekends fellowship, where I finished as a Bronze Fellow.</li><li>Admin, vendor and customer roles with JWT authentication.</li><li>Real-time orders, chat and notifications through a separate Socket.IO server.</li><li>Stripe and PayPal checkout.</li><li>React and Vite frontend, Express API and MongoDB, all run together with Docker Compose.</li><li>Deployed to AWS EC2 by a GitHub Actions workflow on every push to main.</li></ul><ul class="stack"><li>React</li><li>Vite</li><li>Redux</li><li>Express.js</li><li>Socket.IO</li><li>MongoDB</li><li>Docker</li><li>Stripe</li><li>PayPal</li><li>AWS EC2</li></ul><div class="shots"><img src="previews/mv-product.webp" alt="Zayro screenshot" loading="lazy" width="960" height="600"><img src="previews/mv-best-selling.webp" alt="Zayro screenshot" loading="lazy" width="960" height="600"></div><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/multivendor-ecomm-proj" target="_blank" rel="noopener"><span>Repository</span></a></div><p class="note">Recorded on my machine with the real backend and two sample shops in a local database.</p></div></dialog>
 <dialog class="dl" id="d-log-analyzer" aria-labelledby="t-log-analyzer" closedby="any"><div class="dl-media"><video muted loop playsinline controls preload="none" poster="previews/log-analyzer.webp" data-src="previews/log-analyzer.mp4" aria-label="Log Analyzer in use"></video></div><div class="dl-body"><div class="dl-top"><h3 id="t-log-analyzer">Log Analyzer</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Tooling project</p><p>A streaming CLI that parses huge log files, and a dashboard for what it finds.</p><ul class="pts"><li>Stream-based Node.js parser with a small memory footprint.</li><li>Handles malformed lines, mixed units and injected JSON without dropping data.</li><li>Results shown in a Vite and React dashboard with Tailwind CSS and Recharts, tested with Vitest.</li></ul><ul class="stack"><li>TypeScript</li><li>Node.js</li><li>React</li><li>Recharts</li><li>Tailwind CSS</li><li>Vitest</li></ul><div class="shots"><img src="previews/log-analyzer-2.webp" alt="Log Analyzer screenshot" loading="lazy" width="960" height="600"></div><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/log-analyzer" target="_blank" rel="noopener"><span>Repository</span></a></div><p class="note">Recorded with a 100,000-line test log from the project's own generator: 98,672 valid entries, 3,984 malformed lines.</p></div></dialog>
 <dialog class="dl" id="d-bb-edu" aria-labelledby="t-bb-edu" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-bb-edu">BB Edu</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Work at Devsinc</p><p>A two-sided B2B marketplace that staffs educators, used by 2,000+ people.</p><ul class="pts"><li>Concurrency-safe wallet and billing in PostgreSQL, using transaction locks.</li><li>35–50% faster feeds with 10,000+ records.</li><li>Twilio, Resend and Expo push pipelines on Supabase Edge Functions.</li><li>Row-Level Security across 20+ views and tables, plus payroll and invoicing.</li></ul><ul class="stack"><li>Next.js</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul><p class="note">This is employer work, so there is no preview and the code is private. I am happy to walk through the architecture in an interview.</p></div></dialog>
 <dialog class="dl" id="d-w-scholar-app" aria-labelledby="t-w-scholar-app" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-scholar-app">Scholar App backend</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Collaboration, 2026</p><p>A Flask API that predicts admissions and matches students to scholarships.</p><ul class="pts"><li>Admission-prediction models for 9 Pakistani universities, built with scikit-learn and TensorFlow.</li><li>REST endpoints for scholarship matching and university recommendations.</li><li>Fee structures scraped from university websites with BeautifulSoup and Selenium, plus a university events listing.</li><li>Data preparation with pandas.</li></ul><ul class="stack"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>TensorFlow</li><li>pandas</li><li>BeautifulSoup</li><li>Selenium</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Faze789/scholar_app" target="_blank" rel="noopener"><span>Repository</span></a></div><p class="note">This repository lives on a collaborator’s GitHub account, Faze789.</p></div></dialog>
 <dialog class="dl" id="d-w-client-builds" aria-labelledby="t-w-client-builds" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-client-builds">Client builds</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Work at Elite Fusion, Aug to Nov 2025</p><p>MERN and Next.js applications for 5+ clients.</p><ul class="pts"><li>Responsive UI through to REST API integration, with load times down 25%.</li><li>Modular architecture, Git workflows and CI/CD cut post-deployment bugs by 20%.</li><li>95% on-time sprint completion.</li></ul><ul class="stack"><li>MongoDB</li><li>Express.js</li><li>React</li><li>Node.js</li><li>Next.js</li></ul><p class="note">Client work, so the code is private.</p></div></dialog>
-<dialog class="dl" id="d-w-bytewise" aria-labelledby="t-w-bytewise" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-bytewise">Bytewise Fellowship repo</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">MERN track, Mar to Sep 2025</p><p>Every task and project from the MERN track.</p><ul class="pts"><li>128 commits across the fellowship, with a live deployment on Vercel.</li><li>Named a Top Performer (Bronze Fellow) among 30+ peers.</li></ul><ul class="stack"><li>JavaScript</li><li>MERN</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/bytewise-fellowship" target="_blank" rel="noopener"><span>Repository</span></a><a class="btn" href="https://bytewise-fellowship-seven.vercel.app" target="_blank" rel="noopener"><span>Live site</span></a></div></div></dialog>
+<dialog class="dl" id="d-w-bytewise" aria-labelledby="t-w-bytewise" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-bytewise">Bytewise Fellowship repo</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Bytewise fellowship, Jun to Sep 2024</p><p>Every task and project from the MERN track.</p><ul class="pts"><li>Every task and project from the three-month MERN track, with a live deployment on Vercel.</li><li>Named a Top Performer among 30+ fellows.</li></ul><ul class="stack"><li>JavaScript</li><li>MERN</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/bytewise-fellowship" target="_blank" rel="noopener"><span>Repository</span></a><a class="btn" href="https://bytewise-fellowship-seven.vercel.app" target="_blank" rel="noopener"><span>Live site</span></a></div></div></dialog>
 <dialog class="dl" id="d-w-taskmanager" aria-labelledby="t-w-taskmanager" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-taskmanager">Task Manager</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Spring Boot, May 2026</p><p>A small Spring Boot project with a Task entity and controller.</p><ul class="pts"><li>Maven wrapper project with a TaskController and a Task entity, written in Java.</li></ul><ul class="stack"><li>Java</li><li>Spring Boot</li><li>Maven</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/TaskManager-SpringBoot" target="_blank" rel="noopener"><span>Repository</span></a></div></div></dialog>
 <dialog class="dl" id="d-w-leetcode" aria-labelledby="t-w-leetcode" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-leetcode">LeetCode in Java</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Interview practice, 2024 to 2026</p><p>Solutions kept one folder per problem.</p><ul class="pts"><li>Covers problems such as Two Sum, 3Sum, Container With Most Water, Longest Consecutive Sequence and Binary Tree Maximum Path Sum.</li><li>100+ LeetCode problems solved overall.</li></ul><ul class="stack"><li>Java</li><li>Algorithms</li><li>Data structures</li></ul><div class="dl-links"><a class="btn dark" href="https://leetcode.com/u/adilferoze321/" target="_blank" rel="noopener"><span>LeetCode profile</span></a><a class="btn" href="https://github.com/Ash4477/15-Days-Of-Leetcode-Challenge" target="_blank" rel="noopener"><span>15 Days of LeetCode</span></a><a class="btn" href="https://github.com/Ash4477/Leetcode-Solutions" target="_blank" rel="noopener"><span>More solutions</span></a></div></div></dialog>
 <dialog class="dl" id="d-w-devops" aria-labelledby="t-w-devops" closedby="any"><div class="dl-body"><div class="dl-top"><h3 id="t-w-devops">DevOps coursework</h3><form method="dialog"><button class="x" autofocus>Close</button></form></div><p class="dl-meta">Assignments, 2025</p><p>Three university DevOps assignments.</p><ul class="pts"><li>Assignment 1, assignment 2, and part 1 of assignment 3.</li></ul><ul class="stack"><li>DevOps</li><li>CI/CD</li></ul><div class="dl-links"><a class="btn dark" href="https://github.com/Ash4477/DevOps-Assignment-1" target="_blank" rel="noopener"><span>Assignment 1</span></a><a class="btn" href="https://github.com/Ash4477/devops-assignment2" target="_blank" rel="noopener"><span>Assignment 2</span></a><a class="btn" href="https://github.com/Ash4477/devops-assignment-3-part-1" target="_blank" rel="noopener"><span>Assignment 3, part 1</span></a></div></div></dialog>
