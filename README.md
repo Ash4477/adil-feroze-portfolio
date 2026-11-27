@@ -1,5 +1,7 @@
 # Adil Feroze, portfolio
 
+**Live at [www.adilferoze.tech](https://www.adilferoze.tech/)**
+
 My personal site: experience, skills, my bigger builds, a list of every public repository, and **The Odin Files**, previews of my major builds and Odin Project apps, with real screenshots and short clips of each one in use.
 
 It is plain static files with no build step: `index.html` plus the images and clips in `previews/`. The only outside request is the Anton and Barlow typefaces from Google Fonts, with system fonts as a fallback.
